@@ -435,13 +435,18 @@ export default function Home() {
       {awards.length > 0 && (
         <section className="border-t border-white/10 px-6 md:px-16 py-20 md:py-40 max-w-7xl mx-auto">
           <FadeUp>
-            <div className="mb-16">
-              <span className="text-[11px] font-semibold tracking-[0.3em] text-white/30 uppercase">Recognition</span>
-              <h2 className="font-black text-5xl md:text-7xl tracking-tighter mt-2">Awards</h2>
+            <div className="flex items-end justify-between mb-16">
+              <div>
+                <span className="text-[11px] font-semibold tracking-[0.3em] text-white/30 uppercase">Recognition</span>
+                <h2 className="font-black text-5xl md:text-7xl tracking-tighter mt-2">Awards</h2>
+              </div>
+              <Link to="/awards" className="text-[11px] font-semibold tracking-[0.2em] uppercase text-white/40 hover:text-white transition-colors">
+                All Awards →
+              </Link>
             </div>
           </FadeUp>
           <div className="space-y-px bg-white/5">
-            {awards.map((a, i) => {
+            {awards.slice(0, 3).map((a, i) => {
               const inner = (
                 <>
                   <span className="text-[11px] font-semibold tracking-widest text-white/30 shrink-0 w-24">
@@ -476,11 +481,14 @@ export default function Home() {
                 <span className="text-[11px] font-semibold tracking-[0.3em] text-white/30 uppercase">Activities</span>
                 <h2 className="font-black text-5xl md:text-7xl tracking-tighter mt-2">Organizations</h2>
               </div>
+              <Link to="/activities" className="text-[11px] font-semibold tracking-[0.2em] uppercase text-white/40 hover:text-white transition-colors">
+                All Activities →
+              </Link>
             </div>
             <p className="text-white/30 text-sm mb-16">항목을 클릭하면 자세한 내용을 볼 수 있어요.</p>
           </FadeUp>
           <div className="space-y-px bg-white/5">
-            {orgs.map((org, i) => (
+            {orgs.slice(0, 3).map((org, i) => (
               <FadeUp key={org.id} delay={i * 0.08}>
                 <button
                   onClick={() => setSelectedOrg(org)}

@@ -8,6 +8,8 @@ import ScrollProgress from './components/ui/ScrollProgress';
 import Home from './pages/Home';
 import Projects from './pages/Projects';
 import ProjectDetail from './pages/ProjectDetail';
+import Awards from './pages/Awards';
+import Activities from './pages/Activities';
 import Blog from './pages/Blog';
 import BlogPost from './pages/BlogPost';
 import Contact from './pages/Contact';
@@ -39,6 +41,8 @@ function Layout() {
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/projects/:id" element={<ProjectDetail />} />
+          <Route path="/awards" element={<Awards />} />
+          <Route path="/activities" element={<Activities />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/contact" element={<Contact />} />

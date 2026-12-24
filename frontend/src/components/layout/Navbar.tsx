@@ -10,6 +10,8 @@ export default function Navbar() {
   const links = [
     { to: '/', label: t('home') },
     { to: '/projects', label: t('projects') },
+    { to: '/awards', label: t('awards') },
+    { to: '/activities', label: t('activities') },
     { to: '/blog', label: t('blog') },
     { to: '/contact', label: t('contact') },
   ];

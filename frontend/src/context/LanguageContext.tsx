@@ -6,6 +6,7 @@ const translations = {
   ko: {
     // Nav
     home: '홈', projects: 'Projects', blog: 'Blog', contact: '연락',
+    awards: '수상', activities: '활동',
     // Hero
     about: '소개', whoIAm: '나는\n누구인가',
     selectedProjects: '주요 프로젝트', allProjects: '전체 보기 →',
@@ -32,12 +33,16 @@ const translations = {
     sendError: '전송 실패. 다시 시도해주세요.',
     // Project
     noProjects: '아직 프로젝트가 없습니다.',
+    // Awards / Activities
+    noAwards: '아직 수상 기록이 없습니다.', noActivities: '아직 활동 기록이 없습니다.',
+    loadError: '불러오지 못했습니다.', visitLink: '링크',
     // Goals
     goals: '올해의 목표', goalsYear: '2026',
     goalDone: '완료 ✓', goalPending: '—',
   },
   en: {
     home: 'Home', projects: 'Projects', blog: 'Blog', contact: 'Contact',
+    awards: 'Awards', activities: 'Activities',
     about: 'About', whoIAm: 'Who\nI Am',
     selectedProjects: 'Selected Projects', allProjects: 'All Projects →',
     skills: 'Skills', expertise: 'Expertise',
@@ -59,6 +64,8 @@ const translations = {
     emailConfirm: "I'll get back to you via the email you provided.",
     sendError: 'Failed to send. Please try again.',
     noProjects: 'No projects yet.',
+    noAwards: 'No awards yet.', noActivities: 'No activities yet.',
+    loadError: 'Failed to load.', visitLink: 'Link',
     goals: 'Goals', goalsYear: '2026',
     goalDone: 'Done ✓', goalPending: '—',
   },

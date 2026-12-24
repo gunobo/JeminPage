@@ -72,8 +72,8 @@ def build_meta(db: Session, raw_path: str | None) -> dict:
             meta.update(title=f"{post.title} — {name}", description=_clip(post.excerpt or post.content, 120),
                         image=_abs(post.thumbnail_url) if post.thumbnail_url else default_image,
                         url=f"{base}{path}", type="article")
-    elif path in ("/projects", "/blog", "/contact", "/privacy"):
-        label = {"/projects": "Projects", "/blog": "Blog", "/contact": "Contact", "/privacy": "개인정보처리방침"}[path]
+    elif path in ("/projects", "/awards", "/activities", "/blog", "/contact", "/privacy"):
+        label = {"/projects": "Projects", "/awards": "수상", "/activities": "활동", "/blog": "Blog", "/contact": "Contact", "/privacy": "개인정보처리방침"}[path]
         meta.update(title=f"{label} — {name}", url=f"{base}{path}")
 
     return meta
@@ -125,7 +125,8 @@ def meta_ssi(x_original_uri: str | None = Header(None), db: Session = Depends(ge
 @router.get("/seo/sitemap.xml", include_in_schema=False)
 def sitemap(db: Session = Depends(get_db)):
     base = settings.SITE_URL.rstrip("/")
-    urls: list[tuple[str, str | None]] = [(f"{base}/", None), (f"{base}/projects", None), (f"{base}/blog", None)]
+    urls: list[tuple[str, str | None]] = [(f"{base}/", None), (f"{base}/projects", None),
+                                         (f"{base}/awards", None), (f"{base}/activities", None), (f"{base}/blog", None)]
     for p in db.query(Project.id, Project.created_at).order_by(Project.id).all():
         urls.append((f"{base}/projects/{p.id}", p.created_at.date().isoformat() if p.created_at else None))
     from urllib.parse import quote
